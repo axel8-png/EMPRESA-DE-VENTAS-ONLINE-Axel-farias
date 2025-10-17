@@ -1,0 +1,23 @@
+{% extends 'core/base.html' %}
+{% block title %}Categoría: {{ categoria_seleccionada.nombre }}{% endblock %}
+
+{% block content %}
+    <a href="{% url 'home' %}" class="back-link">← Volver a todos los productos</a>
+    <h1>Productos en {{ categoria_seleccionada.nombre }}</h1>
+    
+    <div class="product-grid">
+        {% for producto in productos %}
+            <div class="product-card">
+                {% if producto.imagen %}
+                    <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+                {% endif %}
+                <h2>{{ producto.nombre }}</h2>
+                <p style="color: #28a745; font-size: 1.2em;">${{ producto.precio }}</p>
+                <p>Stock: {{ producto.stock }}</p>
+                <a href="{% url 'detalle_producto' producto.pk %}" style="background-color: #ffc107; color: #333; padding: 8px 15px; border-radius: 5px; text-decoration: none; display: inline-block; margin-top: 10px;">Ver Detalle</a>
+            </div>
+        {% empty %}
+            <p>No hay productos disponibles en esta categoría.</p>
+        {% endfor %}
+    </div>
+{% endblock %}
